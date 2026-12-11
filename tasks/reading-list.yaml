@@ -1,0 +1,13 @@
+name: Reading list - Save and file
+steps:
+  - script: reading-list
+  - agent:
+      model: antigravity/gemini-3-8-flash
+    instructionsFile: article-reader.md
+  - agent:
+      model: claude-bridge/claude-sonnet-5
+      thinking: medium
+    instructionsFile: kms-builder.md
+  - script: save-articles
+    params:
+      kms: /Users/jerry/Obsidian/Jerry/KMS

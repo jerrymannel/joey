@@ -16,6 +16,15 @@ CREATE TABLE IF NOT EXISTS task_state (
   updated_at  TEXT NOT NULL
 );
 DROP TABLE IF EXISTS tasks;
+
+CREATE TABLE IF NOT EXISTS reading_list (
+  id          INTEGER PRIMARY KEY,
+  url         TEXT NOT NULL UNIQUE,
+  added_at    TEXT NOT NULL,
+  title       TEXT,
+  pdf         TEXT,
+  status      TEXT NOT NULL DEFAULT 'pending'
+);
 `;
 
 /** settings.db: the settings (workspace folder, Google clients and accounts, the result sender and your email) and SSH configurations. */

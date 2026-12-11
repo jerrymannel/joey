@@ -31,6 +31,7 @@ export default function Sidebar() {
       <div className="sidebar-section">
         <div className="sidebar-heading">Tasks</div>
         {link("/tasks", "All tasks", pathname === "/tasks")}
+        {link("/reading-list", "Reading list")}
       </div>
 
       <div className="sidebar-section">

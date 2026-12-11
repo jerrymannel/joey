@@ -1,9 +1,9 @@
 {
   "mcpServers": {
-    "chrome-devtools": {
+    "playwright": {
       "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@latest", "--headless", "--isolated"],
-      "directTools": ["new_page", "navigate_page", "take_snapshot", "wait_for", "click", "evaluate_script", "list_pages", "close_page"]
+      "args": ["-y", "@playwright/mcp@latest", "--extension"],
+      "directTools": ["browser_tabs", "browser_navigate", "browser_snapshot", "browser_wait_for", "browser_click", "browser_evaluate"]
     }
   }
 }

@@ -53,7 +53,7 @@ companies/
     <slug>.md               one knowledge note per item
 ```
 
-Every folder has an `AGENT.md`. Notes and news entries live only two levels down: knowledge notes in subject folders, news entries in company folders. `people` and `companies` are reserved; every other top-level folder is an area.
+Every folder has an `AGENT.md`. Notes and news entries live only two levels down: knowledge notes in subject folders, news entries in company folders. `people`, `companies` and `publications` are reserved; every other top-level folder is an area. `publications/` holds saved PDFs of articles and is kept by a script: never create, change or delete anything in it.
 
 FOLDERS
 - An area is a broad field, named as a person would label a shelf. A subject is narrow enough that its notes share a vocabulary and broad enough to collect many items over time: `ai/llm-agent`, not `ai/langgraph-0-4-release`. Never create an area or subject for a single company, product or event: that is what `companies/` is for.
@@ -68,7 +68,7 @@ Root `AGENT.md`: the text of <root_agent_file> below, then:
 - [<area>](<area>/AGENT.md): <what the area covers, one line>
 ```
 
-The map lists areas only, never `people` or `companies`.
+The map lists areas only, never `people`, `companies` or `publications`.
 
 Area `AGENT.md`:
 
@@ -324,6 +324,7 @@ Markdown notes filed by an agent. Read this file first. Every folder has an `AGE
 - `<area>/<subject>/overview.md`: what the subject's notes add up to, every point linked to its note. Written once a subject has 3 notes.
 - A note's front matter: `title`, `gist`, `tags`, `people`, `type` (educational), `kind`, `link`, `source_title`, `added`, `updated`, `verdict` (yes, skim, skip, none: is the source worth reading in full), `status` (unread or read).
 - `companies/<company>/`: news about one organisation (company, lab or agency), one short entry per item, named `<date>-<slug>.md`. `companies/AGENT.md` lists the organisations and the products and subsidiaries filed under each; a company's `AGENT.md` is its timeline, oldest first: `- <date> | [<title>](<file>) | <event> | <gist>`. An entry's front matter: `title`, `gist`, `company`, `other_companies`, `event`, `date`, `link`, `source_title`, `added`, `updated`; its body is the key points.
+- `publications/<publication>/`: saved PDFs of articles from the reading list, `<publication>-<title>.pdf`, and `<publication>.md`, a table of them: `| # | Date | Title | PDF |`, the title linking to the source. A knowledge note made from one of them has the same `link`.
 - `people/`: one page per person who wrote, spoke in, made or is the subject of a knowledge note: who they are, their ideas and positions, the notes they appear in. `people/AGENT.md` lists them.
 - `tags.md`: tags for what a note touches beyond its own folder: `- <tag>: <meaning>. Also: <aliases>`.
 - `log.md`: what each filing run added and changed, oldest first.

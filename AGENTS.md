@@ -35,6 +35,7 @@ Definitions are files, hand-edited, read on every use (an edit applies to the ne
 | `skills/<name>/` or `skills/<name>.md` | Agent skills. Every agent gets every skill (pi's `--skill`), like the tools. |
 | `mcp.json` | MCP servers (`{ "mcpServers": { … } }`). Every agent gets every server. Not `.mcp.json` — that one is Claude Code's. |
 | `models.yaml` | The models an agent's `model:` can be (`{ models: [ "provider/id" \| { name, endpoint } ] }`) — a string is a pi `provider/id`; a `{ name, endpoint }` is a local, OpenAI-compatible model. The New task form's model list. |
+| `chrome-extension/` | The Chrome extension (load it unpacked from `chrome://extensions`): its **Add to list** button `POST`s the active tab's URL to `/api/reading-list`, which adds it to `reading_list` in `data.db` (`src/engine/reading-list.ts`: normalized — no `#fragment` or `utm_*`/`fbclid`-style params — and refused as a duplicate if it was ever added, in any status). The `reading-list` task's `reading-list` script outputs the unsaved ones (pending/failed), the `article-reader` agent writes `RUN_DIR/articles.json`, and `save-articles` prints each to `<kms>/publications/<publication>/` as a PDF with headless Chrome (`JOEY_CHROME_BIN`), adds it to that folder's `<publication>.md` table and marks it `saved` (title + PDF path) or `failed`. `/reading-list` lists them all (the PDF served by `GET /api/reading-list/[id]/pdf`). |
 | `src/engine/templates/*.md` | Joey's own wording around step instructions and the review loop (`templates.ts`; table in its README). |
 
 The databases (`data/`, gitignored) only hold state: `data.db` → `task_state` (paused), `logs.db` →
@@ -130,7 +131,7 @@ processed once the run has filed it — so a failed run's videos come back next 
 
 A pi extension (`index.ts` registers one `defineTool` per file) loaded into every agent. pi registers every
 tool for every agent, and every agent may use them all. `task_send_result` writes `RUN_DIR/result.md` and
-emails it to your email from the sending account (General settings); `task_review_verdict` writes the
+emails it (plain text, plus HTML when given `html`) to your email from the sending account (General settings); `task_review_verdict` writes the
 reviewer's verdict to `JOEY_VERDICT_FILE` for `task-run.ts` to read. `agent_done` (message + output-file list)
 and `agent_message` (a note to the other agents) both append to `RUN_DIR/conversation.md` via
 `conversation.ts` — the run's shared log agents leave for each other, shown on the run page and kept for review.

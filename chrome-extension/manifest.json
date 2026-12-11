@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Joey reading list",
+  "version": "1.0",
+  "description": "Adds the current tab to Joey's reading list.",
+  "action": { "default_popup": "popup.html", "default_title": "Add to Joey's reading list" },
+  "permissions": ["activeTab"],
+  "host_permissions": ["http://localhost:3000/*"]
+}

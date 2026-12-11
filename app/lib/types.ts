@@ -189,3 +189,5 @@ export interface McpServerSummary {
   url: string;
   envKeys: string[];
 }
+
+export type ReadingListItem = { id: number; url: string; addedAt: string; title: string | null; pdf: string | null; status: "pending" | "saved" | "failed" };

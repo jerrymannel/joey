@@ -23,7 +23,7 @@ test("each database gets its own tables, and the tables of the old model are dro
 
   try {
     const { getDataDb, getSettingsDb, getLogsDb } = await import(`./db.ts?t=${Date.now()}`);
-    assert.deepEqual(tables(getDataDb()), ["task_state"]);
+    assert.deepEqual(tables(getDataDb()), ["reading_list", "task_state"]);
     assert.deepEqual(tables(getSettingsDb()), ["settings", "ssh_configs"]);
     assert.deepEqual(getSettingsDb().prepare("SELECT value FROM settings WHERE key = 'k'").get(), { value: "v" });
     assert.deepEqual(tables(getLogsDb()), ["run_steps", "task_runs"]);

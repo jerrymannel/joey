@@ -24,7 +24,7 @@ const TOOLS: ToolDef[] = [
   { service: "ssh", name: "ssh_run_command", description: "Run one shell command on a configured SSH server and return its output and exit code." },
   { service: "whisper", name: "whisper_transcribe_audio", description: "Transcribe a local audio file to text with OpenAI Whisper; the transcript is also saved next to the audio file." },
   { service: "whisper", name: "whisper_transcribe_folder", description: "Transcribe every audio file under a folder that has no transcript yet with OpenAI Whisper, one .txt saved next to each." },
-  { service: "task", name: "task_send_result", description: "Save a task run's final result and email it to the user. Given to every agent." },
+  { service: "task", name: "task_send_result", description: "Save a task run's final result and email it to the user (rich HTML optional). Given to every agent." },
   { service: "task", name: "task_review_verdict", description: "Finish a review step: approve the reviewed work or send it back with feedback. Given to every agent." },
   { service: "agent", name: "agent_done", description: "Report that this agent finished, with a message and the paths of its output files (recorded in conversation.md)." },
   { service: "agent", name: "agent_message", description: "Post a message to the run's shared conversation (conversation.md) for other agents to read." },

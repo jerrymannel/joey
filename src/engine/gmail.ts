@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { addGmailAccount, getGmailApp, getGmailAccounts, type GmailAccount } from "./settings.ts";
 import { log } from "./logger.ts";
 import { buildGoogleAuthUrl, exchangeGoogleCode, refreshGoogleAccessToken, testGoogleToken, type TokenInfo } from "./google-auth.ts";
@@ -191,17 +192,26 @@ function headerText(name: string, value: string): string {
   return name === "Subject" && /[^\x20-\x7e]/.test(v) ? `=?UTF-8?B?${Buffer.from(v).toString("base64")}?=` : v;
 }
 
-function buildRaw(headers: Record<string, string>, body: string): string {
-  const head = Object.entries(headers).map(([k, v]) => `${k}: ${headerText(k, v)}`);
-  return base64UrlEncode(`${head.join("\r\n")}\r\nContent-Type: text/plain; charset="UTF-8"\r\n\r\n${body}`);
+/** The raw RFC 822 message: plain text, or multipart/alternative (plain + HTML) when `html` is given. */
+export function buildRaw(headers: Record<string, string>, body: string, html?: string): string {
+  const head = Object.entries(headers).map(([k, v]) => `${k}: ${headerText(k, v)}`).join("\r\n");
+  const plain = `Content-Type: text/plain; charset="UTF-8"\r\n\r\n${body}`;
+  if (!html) return base64UrlEncode(`${head}\r\n${plain}`);
+  const b = `joey-${randomUUID()}`;
+  // HTML lines easily pass SMTP's 998-char limit, so that part goes base64 (wrapped at 76).
+  const htmlB64 = Buffer.from(html).toString("base64").replace(/.{76}/g, "$&\r\n");
+  return base64UrlEncode(
+    `${head}\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary="${b}"\r\n\r\n` +
+      `--${b}\r\n${plain}\r\n--${b}\r\nContent-Type: text/html; charset="UTF-8"\r\nContent-Transfer-Encoding: base64\r\n\r\n${htmlB64}\r\n--${b}--`,
+  );
 }
 
-/** Sends a plain-text mail with the given headers (`To`, `Subject`, custom `X-...`); returns the sent message's id. */
-export async function sendEmail(headers: Record<string, string>, body: string, account?: string): Promise<string> {
+/** Sends a mail with the given headers (`To`, `Subject`, custom `X-...`) — plain text, plus an HTML version if `html` is given; returns the sent message's id. */
+export async function sendEmail(headers: Record<string, string>, body: string, account?: string, html?: string): Promise<string> {
   const result = await gmailFetch<{ id: string }>(`/messages/send`, account, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ raw: buildRaw(headers, body) }),
+    body: JSON.stringify({ raw: buildRaw(headers, body, html) }),
   });
   return result.id;
 }
